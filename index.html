@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Análisis comparativo de herramientas de minería de datos: WEKA, KNIME, Orange y RapidMiner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --primary: #173f5f;
+            --secondary: #20639b;
+            --accent: #f6d55c;
+            --bg: #f5f5f5;
+            --text: #222222;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.9rem;
+        }
+
+        header p {
+            margin: 0.2rem 0;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        section {
+            background-color: white;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 0.6rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-top: 0;
+            border-left: 4px solid var(--accent);
+            padding-left: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin-top: 1.2rem;
+            font-size: 1.15rem;
+        }
+
+        p {
+            text-align: justify;
+            margin: 0.5rem 0;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #333;
+            font-size: 0.8rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 999px;
+            margin-right: 0.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        @media (max-width: 800px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            border: 1px solid #dddddd;
+            padding: 0.5rem;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #e9f2fb;
+            text-align: left;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        .tool-card {
+            border-left: 4px solid var(--secondary);
+            padding-left: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .company-list {
+            list-style: none;
+            padding-left: 0;
+            margin: 0.3rem 0 0.8rem;
+        }
+
+        .company-list li::before {
+            content: "▹ ";
+            color: var(--secondary);
+        }
+
+        .small {
+            font-size: 0.85rem;
+        }
+
+        .highlight {
+            background-color: #fffbea;
+            border-left: 4px solid var(--accent);
+            padding: 0.75rem 0.75rem 0.75rem 1rem;
+            margin-top: 0.5rem;
+            border-radius: 0.4rem;
+        }
+
+        footer {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem 2rem;
+        }
+
+        .references {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.6rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .references h2 {
+            border-left-color: #cccccc;
+        }
+
+        .references p {
+            margin: 0.25rem 0;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Análisis comparativo de herramientas de minería de datos</h1>
+    <h1>WEKA, KNIME, Orange y RapidMiner</h1>
+    
+</header>
+
+<main>
+
+    <section>
+    	<p style="font-size:18px; margin:6px 0;"><strong>Curso:</strong> Minería de Datos</p>
+    	<p style="font-size:18px; margin:6px 0;"><strong>Actividad:</strong> Actividad de unidad – Individual unidad 5</p>
+    	<p style="font-size:18px; margin:6px 0;"><strong>Autor:</strong> Andrés Vásquez Carvajal</p>
+    	<p style="font-size:18px; margin:6px 0;"><strong>Institución:</strong> Universidad Católica de Colombia</p>
+    	<p style="font-size:18px; margin:6px 0;"><strong>Profesor:</strong> Jorge Ignacio Blanco</p>
+   	 <p style="font-size:18px; margin-top:20px;"><strong>Fecha:</strong> 30/11/2025</p>
+    </section>
+
+    <section id="introduccion">
+        <h2>1. Introducción</h2>
+        <p>
+            En proyectos reales de analítica de datos, la eficiencia de las herramientas de minería de datos no se
+            mide únicamente por la cantidad de algoritmos disponibles, sino por su capacidad para integrarse al
+            ciclo de vida completo definido por la metodología CRISP-DM (comprensión del negocio, comprensión
+            y preparación de los datos, modelado, evaluación y despliegue) (IBM, 2012; Gironés et al., 2017).
+        </p>
+        <p>
+            La unidad de aprendizaje plantea cuatro plataformas clave de apoyo al proceso de minería de datos:
+            <strong>RapidMiner, WEKA, Orange y KNIME</strong>, todas de origen académico, multiplataforma y
+            distribuidas bajo licencias abiertas o con componentes libres (Galán, 2015; Frank, Hall &amp; Witten, 2016). 
+            Estas herramientas cubren las fases críticas de preparación de datos, modelamiento y evaluación dentro
+            del esquema CRISP-DM, facilitando la estandarización de la información proveniente de distintas áreas
+            de una organización (Gironés et al., 2017).
+        </p>
+        <p>
+            El propósito de esta página es <strong>analizar comparativamente la eficiencia</strong> de estas herramientas,
+            a partir de sus características técnicas y funcionales, y <strong>relacionar su uso con empresas del sector real</strong>
+            que las han adoptado a nivel organizacional o en proyectos específicos.
+        </p>
+    </section>
+
+    <section id="marco-crispdm">
+        <h2>2. Marco metodológico: CRISP-DM y eficiencia en la minería de datos</h2>
+        <p>
+            CRISP-DM se ha consolidado como un estándar de facto para estructurar proyectos de minería de datos
+            en el sector real, al integrar la perspectiva de negocio con las fases técnicas del ciclo analítico
+            (IBM, 2012; Galán, 2015). Desde la óptica de un ingeniero en sistemas, una herramienta se considera
+            eficiente cuando:
+        </p>
+        <ul>
+            <li>Reduce esfuerzo en <strong>preparación y limpieza de datos</strong> sin sacrificar calidad (Muñoz-Reja et al., 2018).</li>
+            <li>Ofrece <strong>modelos robustos</strong> con flujos reproducibles y auditables.</li>
+            <li>Se integra con diversas <strong>fuentes de datos corporativas</strong> (bases de datos, archivos, APIs, etc.).</li>
+            <li>Permite <strong>evaluar y desplegar modelos</strong> en condiciones cercanas a producción.</li>
+        </ul>
+        <div class="highlight small">
+            En este análisis se entenderá eficiencia como la combinación de facilidad de uso, capacidad de integración,
+            soporte a las fases de CRISP-DM y capacidad de escalar a escenarios empresariales.
+        </div>
+    </section>
+
+    <section id="herramientas">
+        <h2>3. Caracterización de las herramientas</h2>
+
+        <div class="grid-2">
+            <div>
+                <h3>3.1 RapidMiner</h3>
+                <span class="tag">Java</span>
+                <span class="tag">Cliente/servidor</span>
+                <span class="tag">GUI de flujos</span>
+                <p>
+                    RapidMiner nació como un proyecto académico en la Universidad de Dortmund y evolucionó hacia
+                    una plataforma profesional orientada a la ciencia de datos, con fuerte soporte para
+                    <strong>preparación, modelado, validación y despliegue</strong> de modelos (Galán, 2015; RapidMiner, s. f.).
+                    La interfaz gráfica basada en procesos permite encadenar operadores para gestionar desde la
+                    limpieza y transformación de datos hasta la evaluación y comparación de modelos.
+                </p>
+                <p>
+                    Desde la perspectiva de CRISP-DM, RapidMiner destaca en las fases de <strong>preparación de datos</strong>
+                    (múltiples operadores de limpieza, normalización y manejo de valores faltantes), 
+                    <strong>modelado</strong> (gran catálogo de algoritmos y AutoModel) y 
+                    <strong>evaluación</strong> (validación cruzada, curvas ROC y métricas avanzadas), lo que lo hace
+                    especialmente eficiente en proyectos corporativos donde se requiere trazabilidad y escalabilidad.
+                </p>
+            </div>
+
+            <div>
+                <h3>3.2 WEKA</h3>
+                <span class="tag">Java</span>
+                <span class="tag">Open source (GPL)</span>
+                <span class="tag">Biblioteca + GUI</span>
+                <p>
+                    WEKA (Waikato Environment for Knowledge Analysis) es una colección de algoritmos de aprendizaje
+                    automático desarrollada en la Universidad de Waikato, orientada a la experimentación rápida
+                    con conjuntos de datos pequeños y medianos (Frank et al., 2016). Proporciona herramientas para
+                    <strong>clasificación, regresión, agrupamiento, selección de atributos y visualización</strong>, a través
+                    de interfaces como Explorer, Experimenter y KnowledgeFlow.
+                </p>
+                <p>
+                    En términos de CRISP-DM, WEKA es muy eficiente en la fase de <strong>modelado y evaluación</strong>,
+                    resultando ideal para prototipos, pruebas comparativas de algoritmos y proyectos académicos.
+                    Sin embargo, su enfoque más técnico y la escasa orientación a flujos empresariales completos
+                    puede requerir integrar WEKA dentro de otras soluciones (por ejemplo, Pentaho o desarrollos
+                    propios) para llegar a entornos de despliegue corporativo.
+                </p>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div>
+                <h3>3.3 Orange</h3>
+                <span class="tag">Python</span>
+                <span class="tag">Visual programming</span>
+                <span class="tag">Análisis interactivo</span>
+                <p>
+                    Orange es una plataforma de código abierto desarrollada en la Universidad de Ljubljana que
+                    combina <strong>programación visual mediante widgets</strong> con la posibilidad de incorporar
+                    scripts en Python (Orange Data Mining, s. f.). Se centra en la exploración interactiva,
+                    proporcionando workflows para visualización, preprocesamiento, modelado y evaluación, además
+                    de múltiples <em>add-ons</em> para texto, redes y bioinformática.
+                </p>
+                <p>
+                    En proyectos que priorizan la <strong>comprensión de los datos y la comunicación con usuarios de negocio</strong>,
+                    Orange resulta muy eficiente gracias a sus capacidades de visualización y a la facilidad para
+                    construir y modificar workflows. Su principal limitación aparece cuando se requieren
+                    arquitecturas complejas de despliegue o integración continua con sistemas transaccionales.
+                </p>
+            </div>
+
+            <div>
+                <h3>3.4 KNIME</h3>
+                <span class="tag">Java / Eclipse</span>
+                <span class="tag">Workflows</span>
+                <span class="tag">Integración fuerte</span>
+                <p>
+                    KNIME (Konstanz Information Miner) surge en la Universidad de Constanza como una plataforma
+                    de código abierto basada en nodos y flujos de trabajo, orientada a integrar <strong>conectores
+                    de datos, transformación, analítica y despliegue</strong> dentro de un único entorno (KNIME, s. f.). 
+                    Su arquitectura permite combinar nodos de lectura/escritura, análisis estadístico, minería de
+                    datos, scripting y servicios externos.
+                </p>
+                <p>
+                    Desde la perspectiva CRISP-DM, KNIME ofrece una buena cobertura de todas las fases técnicas:
+                    <strong>comprensión y preparación de datos</strong> (múltiples nodos de manipulación), 
+                    <strong>modelado y evaluación</strong>, e incluso soporte a <strong>despliegue</strong> mediante KNIME Server
+                    y KNIME Hub. Esto lo hace especialmente eficiente en organizaciones que requieren gobernanza
+                    de flujos de trabajo y colaboración entre equipos de analítica.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="comparativo">
+        <h2>4. Cuadro comparativo de eficiencia</h2>
+        <p>
+            La siguiente tabla resume las principales características asociadas a la eficiencia de cada herramienta
+            en proyectos de minería de datos alineados con CRISP-DM.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Característica</th>
+                    <th>RapidMiner</th>
+                    <th>WEKA</th>
+                    <th>Orange</th>
+                    <th>KNIME</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Tipo de licencia y enfoque</td>
+                    <td>Plataforma comercial con edición gratuita limitada; foco en proyectos empresariales integrales.</td>
+                    <td>Software libre (GPL); fuerte presencia en academia y experimentación.</td>
+                    <td>Código abierto (GPL); orientado a análisis exploratorio e interactivo.</td>
+                    <td>Plataforma open source con componentes empresariales (KNIME Server).</td>
+                </tr>
+                <tr>
+                    <td>Arquitectura y tecnología</td>
+                    <td>Java, cliente/servidor, soporte para despliegues on-premise y en la nube.</td>
+                    <td>Java, biblioteca + GUI; puede integrarse en otras aplicaciones.</td>
+                    <td>Python + C/C++; GUI basada en widgets y soporte para scripting.</td>
+                    <td>Java/Eclipse; flujos de trabajo gráficos basados en nodos.</td>
+                </tr>
+                <tr>
+                    <td>Cobertura de fases CRISP-DM</td>
+                    <td>Muy completa en preparación, modelado y evaluación; buen soporte a despliegue con AI Hub.</td>
+                    <td>Fuerte en modelado y evaluación; cobertura básica en preparación de datos.</td>
+                    <td>Alta eficiencia en comprensión de datos, visualización y modelado exploratorio.</td>
+                    <td>Cobertura equilibrada de preparación, modelado, evaluación y despliegue (con extensiones).</td>
+                </tr>
+                <tr>
+                    <td>Escalabilidad y datos corporativos</td>
+                    <td>Conectores a múltiples fuentes; orientado a grandes volúmenes y escenarios empresariales.</td>
+                    <td>Adecuado para datasets pequeños/medianos; escalabilidad limitada sin desarrollo adicional.</td>
+                    <td>Adecuado para tamaños de datos típicos de análisis exploratorio; escalabilidad moderada.</td>
+                    <td>Alta capacidad de integración con bases de datos, APIs y sistemas de archivos; escalable.</td>
+                </tr>
+                <tr>
+                    <td>Facilidad de uso</td>
+                    <td>Interfaz visual amigable; curva de aprendizaje moderada.</td>
+                    <td>Interfaz técnica; requiere mayor familiaridad con conceptos de ML.</td>
+                    <td>Muy intuitivo para usuarios no programadores gracias a los widgets y visualizaciones.</td>
+                    <td>Interfaz de nodos clara; exige diseño disciplinado de flujos, pero favorece la trazabilidad.</td>
+                </tr>
+                <tr>
+                    <td>Nivel de automatización</td>
+                    <td>AutoModel y plantillas para procesos frecuentes.</td>
+                    <td>Automatización baja; foco en experimentación manual.</td>
+                    <td>Workflows reutilizables y add-ons temáticos.</td>
+                    <td>Workflows reutilizables, nodos de metanodos y pipelines productivos.</td>
+                </tr>
+                <tr>
+                    <td>Perfil de uso típico</td>
+                    <td>Equipos de ciencia de datos en empresas, consultorías y analistas de negocio avanzados.</td>
+                    <td>Investigadores, docentes, estudiantes y desarrolladores que evalúan algoritmos.</td>
+                    <td>Analistas que priorizan visualización, prototipado rápido y comunicación de resultados.</td>
+                    <td>Ingenieros de datos, científicos de datos y equipos interdisciplinares en entornos corporativos.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="small">
+            Elaboración propia con base en la Unidad 5 de la asignatura y documentación oficial de cada herramienta.
+        </p>
+    </section>
+
+    <section id="empresas">
+        <h2>5. Uso en empresas del sector real</h2>
+        <p>
+            La adopción en el sector real es un indicador relevante de la madurez y eficiencia de una herramienta.
+            A continuación se presentan ejemplos de organizaciones que han incorporado cada plataforma en proyectos
+            específicos o a nivel organizacional.
+        </p>
+
+        <h3>5.1 RapidMiner</h3>
+        <div class="tool-card">
+            <p>
+                RapidMiner se ha utilizado en múltiples industrias para analítica predictiva, optimización de
+                procesos y casos avanzados de machine learning (T-Systems, 2020; Klinkenberg, 2019).
+            </p>
+            <ul class="company-list">
+                <li><strong>Lufthansa</strong> – análisis de comportamiento de clientes y mejora de procesos de servicio.</li>
+                <li><strong>BMW</strong> – proyectos de analítica en el sector automotriz para optimización de productos y procesos.</li>
+                <li><strong>Siemens</strong> – apoyo a analítica avanzada y casos de mantenimiento predictivo en entornos industriales.</li>
+                <li><strong>PayPal</strong> – uso de modelos predictivos para análisis de riesgo y comportamiento transaccional.</li>
+                <li><strong>eBay</strong> – analítica de datos masivos para entender patrones de compra y segmentación de usuarios.</li>
+            </ul>
+        </div>
+
+        <h3>5.2 WEKA</h3>
+        <div class="tool-card">
+            <p>
+                Aunque WEKA se percibe principalmente como herramienta académica, su biblioteca se usa en
+                organizaciones de gran tamaño para tareas de clasificación, regresión y experimentación rápida
+                (Frank et al., 2016; Enlyft, s. f.).
+            </p>
+            <ul class="company-list">
+                <li><strong>EPAM Systems</strong> – integración de algoritmos de WEKA en soluciones de analítica para clientes globales.</li>
+                <li><strong>Amazon.com</strong> – uso de herramientas de machine learning, incluyendo WEKA, en equipos de I+D.</li>
+                <li><strong>Blackfriars Insurance Brokers</strong> – apoyo en modelos de riesgo y segmentación de clientes.</li>
+                <li><strong>Avalara</strong> – experimentación con modelos de clasificación para cumplimiento fiscal y detección de patrones.</li>
+                <li><strong>Modis</strong> – uso de WEKA en servicios de consultoría y analítica de datos para terceros.</li>
+            </ul>
+        </div>
+
+        <h3>5.3 Orange</h3>
+        <div class="tool-card">
+            <p>
+                Orange se ha consolidado como una herramienta flexible para proyectos donde la visualización
+                y la exploración interactiva son críticas, incluyendo aplicaciones en energía, telecomunicaciones
+                y farmacéutica (INGSAMC7, 2020; Orange Data Mining, s. f.).
+            </p>
+            <ul class="company-list">
+                <li><strong>Wärtsilä</strong> – uso de Orange para modelos de predicción de deserción de empleados y analítica de recursos humanos.</li>
+                <li><strong>SMIS SOLEIL</strong> – aplicación de Orange en proyectos científicos de análisis de datos experimentales.</li>
+                <li><strong>Telekom Slovenije Group</strong> – segmentación de clientes y análisis de churn en servicios de telecomunicaciones.</li>
+                <li><strong>AstraZeneca</strong> – utilización de Orange en el desarrollo de fármacos y patrocinio de componentes de la herramienta.</li>
+                <li><strong>Otras empresas europeas</strong> vinculadas a proyectos colaborativos con la Universidad de Ljubljana, donde Orange se integra en estudios de segmentación, análisis de redes y predicción de comportamiento de clientes.</li>
+            </ul>
+        </div>
+
+        <h3>5.4 KNIME</h3>
+        <div class="tool-card">
+            <p>
+                KNIME se ha adoptado de forma amplia por organizaciones que requieren flujos de trabajo
+                reproducibles y alta capacidad de integración, especialmente en sectores industrial, farmacéutico
+                y de telecomunicaciones (KNIME, s. f.).
+            </p>
+            <ul class="company-list">
+                <li><strong>Siemens</strong> – construcción de workflows de analítica y mantenimiento predictivo integrados a procesos de ingeniería.</li>
+                <li><strong>Novartis</strong> – casos de uso en analítica farmacéutica y diseño de experimentos.</li>
+                <li><strong>Deutsche Telekom</strong> – análisis de tráfico de red, segmentación de clientes y optimización de servicios.</li>
+                <li><strong>Continental</strong> – explotación de KNIME para reportes avanzados y automatización de procesos analíticos.</li>
+                <li><strong>Audi</strong> – soporte a proyectos de analítica de datos en el contexto automotriz.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="discusion">
+        <h2>6. Discusión: elección de herramienta según el contexto organizacional</h2>
+        <p>
+            Desde la perspectiva de un ingeniero en sistemas que implementa proyectos de minería de datos en
+            organizaciones, la elección de la herramienta no es única; depende de la fase de CRISP-DM que se desee
+            potenciar, del perfil del equipo y de las restricciones tecnológicas de la empresa.
+        </p>
+        <ul>
+            <li>
+                <strong>RapidMiner</strong> resulta especialmente eficiente cuando se requiere una plataforma integrada,
+                con soporte comercial, fuertes capacidades de preparación de datos y despliegue, y donde la
+                trazabilidad de los procesos sea crítica.
+            </li>
+            <li>
+                <strong>WEKA</strong> es una opción adecuada para laboratorios de I+D, entornos académicos y proyectos donde
+                se necesita comparar rápidamente algoritmos o validar prototipos antes de pasar a plataformas
+                empresariales.
+            </li>
+            <li>
+                <strong>Orange</strong> aporta un alto valor en la fase de comprensión de datos y comunicación de hallazgos,
+                facilitando que perfiles no técnicos participen en la exploración visual y en la construcción de
+                modelos de forma guiada.
+            </li>
+            <li>
+                <strong>KNIME</strong> equilibra la facilidad de uso con la capacidad de integración, lo que lo hace idóneo
+                para escenarios donde se buscan flujos de trabajo gobernados, reutilizables y alineados con las
+                políticas de TI corporativas.
+            </li>
+        </ul>
+        <p>
+            En conclusión, no existe una herramienta universalmente “más eficiente”, sino combinaciones más
+            adecuadas según el contexto. Un enfoque común consiste en <strong>prototipar con WEKA u Orange</strong> en etapas
+            tempranas y <strong>migrar flujos consolidados a KNIME o RapidMiner</strong> para su operación en ambientes
+            empresariales, manteniendo siempre la trazabilidad dentro del marco CRISP-DM.
+        </p>
+    </section>
+</main>
+
+<footer>
+    <div class="references" id="referencias">
+        <h2>7. Referencias</h2>
+        <p>En esta sección se listan las principales fuentes consultadas sobre metodología y herramientas de minería de datos (Unidad 5 y documentación externa).</p>
+
+        <p>Enlyft. (s. f.). <em>Companies using Weka and its marketshare</em>. Enlyft. https://enlyft.com/tech/products/weka</p>
+        <p>Frank, E., Hall, M., &amp; Witten, I. (2016). <em>The WEKA Workbench. Online Appendix for “Data Mining: Practical Machine Learning Tools and Techniques”</em>. Morgan Kaufmann.</p>
+        <p>Galán, V. (2015). <em>Aplicación de la metodología CRISP-DM a un proyecto de minería de datos en el entorno universitario</em>. Universidad Carlos III de Madrid.</p>
+        <p>Gironés, J., Casas, J., Minguillón, J., &amp; Caihuelas, R. (2017). <em>Minería de datos: modelos y algoritmos</em>. UOC.</p>
+        <p>IBM. (2012). <em>Manual CRISP-DM de IBM SPSS Modeler</em>. IBM.</p>
+        <p>INGSAMC7. (2020). <em>Orange: Data Mining</em> [Presentación]. Scribd. https://www.scribd.com/document/485714235/OrangeIT-pdf</p>
+        <p>KNIME AG. (s. f.). <em>KNIME Analytics Platform – Open source story</em>. KNIME. https://www.knime.com/knime-open-source-story</p>
+        <p>Orange Data Mining. (s. f.). <em>Orange Data Mining – Overview</em>. https://orangedatamining.com</p>
+        <p>RapidMiner. (s. f.). <em>About us</em>. RapidMiner. https://rapidminer.com/about-us</p>
+        <p>T-Systems. (2020, septiembre 10). <em>Data science platform RapidMiner for predictive analytics</em>. T-Systems. https://www.t-systems.com/</p>
+        <p>Universidad Católica de Colombia. (s. f.). <em>Unidad 5. Herramientas de implementación de minería de datos</em>. Módulo de Minería de Datos.</p>
+    </div>
+</footer>
+</body>
+</html>
